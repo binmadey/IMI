@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMI — Digital Wallet Demo</title>
+<style>
+:root{--green:#138a52;--dark:#0c5737;--pale:#eaf7ef;--ink:#183329;--muted:#6a7d73;--line:#dce9e0}
+*{box-sizing:border-box}body{margin:0;background:#f4f8f5;color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(135deg,var(--dark),var(--green));color:white;padding:22px max(20px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:30px;letter-spacing:2px}.tag{font-size:12px;opacity:.85}.badge{border:1px solid #ffffff80;padding:7px 11px;border-radius:20px;font-size:12px}
+main{max-width:1050px;margin:24px auto;padding:0 18px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.welcome h1{margin:0;font-size:27px}.welcome p{margin:5px 0;color:var(--muted)}
+.notice{background:#fff7df;border:1px solid #f0d88a;color:#6e5410;border-radius:12px;padding:12px 15px;margin:18px 0;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:0 5px 20px #163d2410}.balance{background:linear-gradient(135deg,#0d6840,#15965a);color:white;grid-column:span 2}.label{font-size:13px;opacity:.8}.amount{font-size:35px;font-weight:800;margin:8px 0}.small{font-size:12px;opacity:.8}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.action{border:1px solid var(--line);background:white;border-radius:13px;padding:14px 8px;text-align:center;cursor:pointer;color:var(--ink);font-weight:650}.action span{display:block;font-size:23px;margin-bottom:7px}.action:hover{border-color:var(--green);background:var(--pale)}
+.section-title{font-size:18px;margin:24px 0 12px}.two{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid #cddbd1;border-radius:10px;font:inherit;background:#fff}.btn{border:0;border-radius:10px;padding:12px 16px;background:var(--green);color:white;font-weight:750;cursor:pointer}.btn:hover{background:var(--dark)}.btn.secondary{background:#e8f5ec;color:var(--dark)}.transaction{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid #edf2ee;gap:10px}.transaction:last-child{border:0}.tx-left{display:flex;gap:10px;align-items:center}.icon{width:38px;height:38px;display:grid;place-items:center;background:var(--pale);border-radius:12px}.muted{color:var(--muted);font-size:12px}.positive{color:var(--green);font-weight:750}.negative{font-weight:750}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#fff0d9;color:#805719}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 18px}
+.modal{display:none;position:fixed;inset:0;background:#10291db0;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-box{background:white;border-radius:18px;padding:22px;max-width:430px;width:100%}.modal-box h2{margin-top:0}.close{float:right;border:0;background:#eef4ef;border-radius:8px;padding:6px 10px;cursor:pointer}
+@media(max-width:720px){.grid{grid-template-columns:1fr 1fr}.balance{grid-column:span 2}.two{grid-template-columns:1fr}.actions{grid-template-columns:repeat(2,1fr)}.amount{font-size:30px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.balance{grid-column:auto}.welcome h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div><div class="logo">IMI<span style="color:#b8f0c9">.</span></div><div class="tag">IBRAHIM MADEY ISSACK · YOUR MONEY, YOUR WORLD</div></div><div class="badge">DEMO WALLET · KES</div></header>
+<main>
+<div class="welcome"><div><h1>Welcome to IMI</h1><p>A simple way to manage your money.</p></div><button class="btn secondary" onclick="openModal('account')">👤 Create demo account</button></div>
+<div class="notice"><strong>Demo only:</strong> This prototype uses sample money and does not move real funds. Real transfers require approved payment partners, identity checks, security testing and applicable licences.</div>
+<div class="grid">
+  <div class="card balance"><div class="label">Demo wallet balance</div><div class="amount" id="balance">KES 25,000.00</div><div class="small">Sample balance · Not real money</div><div style="margin-top:17px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" style="background:white;color:#0d6840" onclick="openModal('add')">＋ Add demo funds</button><button class="btn" style="background:#ffffff25;border:1px solid #ffffff70" onclick="openModal('send')">↗ Send money</button></div></div>
+  <div class="card"><div class="label">Savings goal</div><div class="amount" style="font-size:28px" id="saved">KES 5,000</div><div class="muted">Goal: KES 20,000</div><div style="height:8px;background:#e8f0ea;border-radius:9px;margin:15px 0"><div id="progress" style="height:8px;width:25%;background:var(--green);border-radius:9px"></div></div><button class="btn secondary" onclick="openModal('save')">＋ Add to savings</button></div>
+</div>
+<div class="actions">
+<button class="action" onclick="openModal('send')"><span>↗️</span>Send money</button>
+<button class="action" onclick="openModal('receive')"><span>📥</span>Receive</button>
+<button class="action" onclick="openModal('save')"><span>🐷</span>Save money</button>
+<button class="action" onclick="openModal('international')"><span>🌍</span>International</button>
+</div>
+<div class="two">
+<section><h2 class="section-title">Recent activity</h2><div class="card" id="transactions">
+<div class="transaction"><div class="tx-left"><div class="icon">🛒</div><div><strong>Shop purchase</strong><div class="muted">Today · Demo transaction</div></div></div><div class="negative">− KES 1,200</div></div>
+<div class="transaction"><div class="tx-left"><div class="icon">📥</div><div><strong>Money received</strong><div class="muted">Yesterday · Demo transaction</div></div></div><div class="positive">+ KES 4,000</div></div>
+<div class="transaction"><div class="tx-left"><div class="icon">🐷</div><div><strong>Savings deposit</strong><div class="muted">Dec 20 · Demo transaction</div></div></div><div class="negative">− KES 500</div></div>
+</div></section>
+<section><h2 class="section-title">IMI services</h2><div class="card">
+<div class="transaction"><div class="tx-left"><div class="icon">📱</div><div><strong>M-Pesa</strong><div class="muted">Connect through an approved provider</div></div></div><span class="pill">Planned</span></div>
+<div class="transaction"><div class="tx-left"><div class="icon">🏦</div><div><strong>Bank transfers</strong><div class="muted">Provider integration needed</div></div></div><span class="pill">Planned</span></div>
+<div class="transaction"><div class="tx-left"><div class="icon">🛡️</div><div><strong>Identity verification</strong><div class="muted">Required before real-money use</div></div></div><span class="pill">Planned</span></div>
+<div class="transaction"><div class="tx-left"><div class="icon">🌐</div><div><strong>English / Soomaali</strong><div class="muted">Language options</div></div></div><button class="btn secondary" onclick="toggleLanguage()">Switch</button></div>
+</div></section>
+</div>
+</main>
+<footer>IMI prototype · Green & white design · For demonstration only</footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><button class="close" onclick="closeModal()">✕</button><div id="modalContent"></div></div></div>
+<script>
+let balance=25000,savings=5000,lang='en';
+const labels={send:{title:'Send demo money',desc:'This only changes the sample balance on this device.'},add:{title:'Add demo funds',desc:'Add sample funds to test the wallet.'},save:{title:'Add to savings',desc:'Move demo funds into your savings goal.'},receive:{title:'Receive money',desc:'Your demo wallet code is IMI-2048. This is not a real payment address.'},international:{title:'International transfers',desc:'Kenya ↔ Ethiopia transfers are planned. Real service depends on approved payment partners and local requirements.'},account:{title:'Create a demo account',desc:'This form does not create a real account or store personal information.'}};
+function openModal(type){let d=labels[type];let body=`<h2>${d.title}</h2><p class="muted">${d.desc}</p>`;
+if(['send','add','save'].includes(type)){body+=`<div class="field"><label>Amount (KES)</label><input id="amt" type="number" min="1" placeholder="e.g. 500"></div>`;if(type==='send')body+=`<div class="field"><label>Recipient demo ID</label><input id="recipient" placeholder="e.g. IMI-2048"></div>`;if(type==='save')body+=`<p class="muted">Savings target: KES 20,000</p>`;body+=`<button class="btn" onclick="perform('${type}')">Confirm demo action</button>`}
+if(type==='account')body+=`<div class="field"><label>Display name</label><input placeholder="Your name"></div><div class="field"><label>Preferred language</label><select><option>English</option><option>Somali</option></select></div><p class="muted">Real registration and identity checks will be added only in a secure production system.</p><button class="btn" onclick="closeModal();alert('Demo only: no account was created.')">Continue demo</button>`;
+if(type==='receive')body+=`<button class="btn" onclick="closeModal()">Done</button>`;
+if(type==='international')body+=`<div class="field"><label>Transfer route</label><select><option>Kenya to Ethiopia</option><option>Ethiopia to Kenya</option></select></div><div class="field"><label>Amount (demo)</label><input type="number" placeholder="Amount"></div><button class="btn" onclick="closeModal();alert('International transfers are not active in this demo.')">Check demo route</button>`;
+document.getElementById('modalContent').innerHTML=body;document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+function perform(type){let n=Number(document.getElementById('amt').value);if(!Number.isFinite(n)||n<=0){alert('Enter an amount greater than zero.');return}
+if(type==='add'){balance+=n;addTx('Demo funds added',n)}
+if(type==='send'){if(n>balance){alert('Not enough demo funds.');return}let r=document.getElementById('recipient').value.trim();if(!r){alert('Enter a recipient demo ID.');return}balance-=n;addTx('Sent to '+r,-n)}
+if(type==='save'){if(n>balance){alert('Not enough demo funds.');return}balance-=n;savings+=n;addTx('Added to savings',-n);document.getElementById('saved').textContent='KES '+savings.toLocaleString();document.getElementById('progress').style.width=Math.min(100,savings/20000*100)+'%'}
+document.getElementById('balance').textContent='KES '+balance.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});closeModal()}
+function addTx(title,n){let row=document.createElement('div');row.className='transaction';row.innerHTML=`<div class="tx-left"><div class="icon">💳</div><div><strong></strong><div class="muted">Just now · Demo transaction</div></div></div><div class="${n>0?'positive':'negative'}">${n>0?'+':'−'} KES ${Math.abs(n).toLocaleString()}</div>`;row.querySelector('strong').textContent=title;document.getElementById('transactions').prepend(row)}
+function toggleLanguage(){lang=lang==='en'?'so':'en';alert(lang==='so'?'Af-Soomaali will be supported in the full version.':'English selected.')}
+</script>
+</body></html>
